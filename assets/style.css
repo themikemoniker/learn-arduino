@@ -36,3 +36,27 @@ label { display:flex; gap:.6rem; align-items:center; min-height:2.5rem; }
 .mark { margin:0; font-weight:600; }
 .good { color:var(--ok); }
 .wrong { color:var(--bad); }
+.device-part { border-left:4px solid var(--accent); background:var(--card); border-radius:0 .5rem .5rem 0; padding:.1rem 1rem; margin:1rem 0; }
+.note { border:1px solid var(--line); border-radius:.5rem; padding:.75rem; background:var(--card); }
+.talk { width:100%; min-height:4.5rem; font-size:1.2rem; font-weight:700; touch-action:none; user-select:none; -webkit-user-select:none; }
+.talk.active { background:var(--bad); border-color:var(--bad); }
+button:disabled { opacity:.5; cursor:not-allowed; }
+.commands { display:flex; flex-wrap:wrap; gap:.4rem; }
+.panel { border:1px solid var(--line); border-radius:.75rem; padding:0 1rem; margin:1rem 0; }
+.badge { font-size:.7rem; border:1px solid var(--line); border-radius:1rem; padding:.1rem .5rem; vertical-align:middle; white-space:nowrap; }
+.badge.live { background:var(--ok); border-color:var(--ok); color:var(--bg); }
+.device { display:flex; flex-wrap:wrap; justify-content:space-around; align-items:center; gap:1rem; }
+.lights { display:flex; gap:.5rem; }
+.lamp { width:4rem; height:4rem; display:grid; place-content:center; text-align:center; border-radius:50%; border:3px solid; font-size:.7rem; line-height:1.2; }
+.lamp[data-color=red] { border-color:#d93025; }
+.lamp[data-color=yellow] { border-color:#e0a800; }
+.lamp[data-color=green] { border-color:#1e9e45; }
+.lamp.on { color:#000; font-weight:700; }
+.lamp.on[data-color=red] { background:#ff5a4e; box-shadow:0 0 1rem #ff5a4e; }
+.lamp.on[data-color=yellow] { background:#ffd232; box-shadow:0 0 1rem #ffd232; }
+.lamp.on[data-color=green] { background:#3ee06e; box-shadow:0 0 1rem #3ee06e; }
+.servo { width:min(14rem, 100%); }
+.readout { text-align:center; }
+.slider { display:block; }
+.slider input { width:100%; }
+.log { height:14rem; overflow:auto; border:1px solid var(--line); border-radius:.5rem; margin-bottom:1rem; white-space:pre-wrap; overflow-wrap:anywhere; }

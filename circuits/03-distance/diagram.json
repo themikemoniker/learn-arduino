@@ -4,9 +4,14 @@
   "editor": "wokwi",
   "parts": [
     {"type": "wokwi-arduino-uno", "id": "uno", "left": 0, "top": 200, "attrs": {}},
-    {"type": "wokwi-hc-sr04", "id": "sonar", "left": 320, "top": 240, "attrs": {"distance": "100"}}
+    {"type": "wokwi-led", "id": "led1", "left": 150, "top": 40, "attrs": {"color": "red"}},
+    {"type": "wokwi-resistor", "id": "r1", "left": 100, "top": 120, "attrs": {"value": "220"}},
+    {"type": "wokwi-hc-sr04", "id": "sonar", "left": 320, "top": 240, "attrs": {"distance": "30"}}
   ],
   "connections": [
+    ["uno:13", "r1:1", "green", []],
+    ["r1:2", "led1:A", "green", []],
+    ["led1:C", "uno:GND.1", "black", []],
     ["sonar:VCC", "uno:5V", "red", []],
     ["sonar:GND", "uno:GND.2", "black", []],
     ["sonar:TRIG", "uno:3", "orange", []],

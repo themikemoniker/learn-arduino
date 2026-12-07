@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Secret Mission: a three-LED traffic light controlled by distance.">
-<title>5. Build a project | Learn Arduino</title>
+<meta name="description" content="Combine every part. Say a command and watch the lights and the arm respond.">
+<title>5. Secret Mission: voice control | Learn Arduino</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/app.js" defer></script>
@@ -13,18 +13,22 @@
 <body data-lesson="05-traffic-light">
 <main>
 <nav class="top"><a href="../">&larr; All lessons</a><span>Lesson 5 of 5</span></nav>
-<h1>Build a project <span class="tick" data-tick="05-traffic-light" aria-label="completed" hidden>&#10003;</span></h1>
-<p class="lead">Secret Mission: a three-LED traffic light controlled by distance.</p>
+<h1>Secret Mission: voice control <span class="tick" data-tick="05-traffic-light" aria-label="completed" hidden>&#10003;</span></h1>
+<p class="lead">Combine every part. Say a command and watch the lights and the arm respond.</p>
+<div class="device-part"><p><strong>Part of the device:</strong> The <strong>whole device</strong>: presence gate, push-to-talk, status light, traffic-light LEDs and actuator, plus a serial port that an AI agent can use.</p><p><strong>In the final build:</strong> This is the final build. Lesson 1 gives the light patterns, lesson 2 the button, lesson 3 the gate and lesson 4 the arm.</p></div>
 
 <section class="step"><h2>1. The idea</h2>
-<div class="mission"><p class="tag">&#128373; Secret Mission</p><p><strong>Build a three-LED traffic light controlled by a distance sensor.</strong> It is a parking helper: the closer the object, the stronger the warning.</p></div>
-<table><tr><th>Distance</th><th>Light</th></tr><tr><td>Below 20 cm</td><td>Red</td></tr><tr><td>20 cm up to 50 cm</td><td>Yellow</td></tr><tr><td>50 cm or more</td><td>Green</td></tr></table>
-<p>You already know every piece: LEDs from lesson 1, decisions from lesson 2, and the sensor from lesson 3. Try to write it yourself before you open the code step.</p>
+<div class="mission"><p class="tag">&#128373; Secret Mission</p><p><strong>Say &ldquo;green&rdquo;, &ldquo;open&rdquo; or &ldquo;wave&rdquo; and make the device do it.</strong></p></div>
+<p>The Uno cannot understand speech. A computer does that part and sends short JSON messages over Serial. Any program can send them, including an AI agent.</p><table><tr><th>You say</th><th>The computer sends</th></tr><tr><td>&ldquo;red&rdquo;</td><td><code>{&quot;cmd&quot;:&quot;led&quot;,&quot;color&quot;:&quot;red&quot;}</code></td></tr><tr><td>&ldquo;yellow&rdquo;</td><td><code>{&quot;cmd&quot;:&quot;led&quot;,&quot;color&quot;:&quot;yellow&quot;}</code></td></tr><tr><td>&ldquo;green&rdquo;</td><td><code>{&quot;cmd&quot;:&quot;led&quot;,&quot;color&quot;:&quot;green&quot;}</code></td></tr><tr><td>&ldquo;open&rdquo;</td><td><code>{&quot;cmd&quot;:&quot;servo&quot;,&quot;angle&quot;:0}</code></td></tr><tr><td>&ldquo;close&rdquo;</td><td><code>{&quot;cmd&quot;:&quot;servo&quot;,&quot;angle&quot;:90}</code></td></tr><tr><td>&ldquo;wave&rdquo;</td><td><code>{&quot;cmd&quot;:&quot;wave&quot;}</code></td></tr><tr><td>&ldquo;stop&rdquo;</td><td><code>{&quot;cmd&quot;:&quot;stop&quot;}</code></td></tr></table><p>Also: <code>{"cmd":"status"}</code>, and <code>{"cmd":"state","value":"thinking"}</code> (idle, listening, thinking, error).</p>
+<p>Each command gets one reply line, for example:</p>
+<p><code>{"ok":true,"cmd":"servo","state":"idle","present":true,"cm":30,"led":"off","angle":0,"waving":false}</code></p>
+<p>When nobody is within 50 cm, only <code>status</code> and <code>stop</code> work. Other commands return <code>"ok":false,"error":"no_presence"</code>.</p>
 </section>
 
 <section class="step"><h2>2. Wiring</h2>
-<p><strong>Parts:</strong> Arduino Uno, 1 HC-SR04, 3 LEDs (green, yellow, red), 3 resistors (220 &Omega;)</p>
-<table><tr><th>From</th><th>To</th></tr><tr><td>Pin 11</td><td>220 &Omega; &rarr; green LED anode</td></tr><tr><td>Pin 12</td><td>220 &Omega; &rarr; yellow LED anode</td></tr><tr><td>Pin 13</td><td>220 &Omega; &rarr; red LED anode</td></tr><tr><td>All LED cathodes</td><td>GND</td></tr><tr><td>5V</td><td>Sensor VCC</td></tr><tr><td>GND</td><td>Sensor GND</td></tr><tr><td>Pin 3</td><td>Sensor TRIG</td></tr><tr><td>Pin 2</td><td>Sensor ECHO</td></tr></table>
+<p><strong>Parts:</strong> Arduino Uno, 1 HC-SR04, 3 LEDs (green, yellow, red), 3 resistors (220 &Omega;), 1 pushbutton, 1 servo</p>
+<table><tr><th>From</th><th>To</th></tr><tr><td>Pin 11</td><td>220 &Omega; &rarr; green LED anode</td></tr><tr><td>Pin 12</td><td>220 &Omega; &rarr; yellow LED anode</td></tr><tr><td>Pin 13</td><td>220 &Omega; &rarr; red LED anode</td></tr><tr><td>All LED cathodes</td><td>GND</td></tr><tr><td>Pin 2</td><td>Button, other side to GND</td></tr><tr><td>5V</td><td>Sensor VCC</td></tr><tr><td>GND</td><td>Sensor GND</td></tr><tr><td>Pin 3</td><td>Sensor TRIG</td></tr><tr><td>Pin 4</td><td>Sensor ECHO</td></tr><tr><td>Pin 9</td><td>Servo signal (PWM)</td></tr><tr><td>5V</td><td>Servo V+</td></tr><tr><td>GND</td><td>Servo GND</td></tr></table>
+<p class='note'>ECHO is on pin 4 here, not pin 2 as in lesson 3. The button uses pin 2. If both shared it, a button press would short the sensor output to GND.</p>
 </section>
 
 <section class="step"><h2>3. The code</h2>
@@ -35,7 +39,7 @@
 </section>
 
 <section class="step"><h2>4. Run it in Wokwi</h2>
-<p>Wokwi is a free Arduino simulator in your browser. You paste two files into a new project.</p>
+<p>Wokwi is a free Arduino simulator in your browser. You need no account.</p>
 <ol>
 <li><a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">Open a new Arduino Uno project in Wokwi</a>.</li>
 <li>Copy <code>sketch.ino</code> from step 3. In Wokwi, open the <code>sketch.ino</code> tab, select all, and paste.</li>
@@ -49,14 +53,18 @@
 </div>
 </details>
 <h3>What to look for</h3>
-<ul><li>The sensor starts at 100 cm, so green is on.</li><li>Click the sensor and slide to 35 cm (yellow), then 10 cm (red).</li><li>Bonus: make the red LED blink when the distance is below 10 cm.</li></ul>
+<ul><li>The red LED gives a heartbeat flash.</li><li>In the Serial Monitor, type <code>{"cmd":"led","color":"green"}</code> and press Enter. The green LED turns on.</li><li>Send <code>{"cmd":"wave"}</code>. The arm waves.</li><li>Hold the button: red is solid and the monitor prints a <code>listening</code> event.</li><li>Slide the sensor to 100 cm, then send a colour. The device refuses it.</li></ul>
+<h3>Complete the mission with your voice</h3>
+<p><a href="../voice.html"><strong>Open the voice demo &rarr;</strong></a> (Chrome and microphone permission)</p>
+<ul><li><strong>No hardware:</strong> your voice drives the simulated device on that page. To drive Wokwi too, press <em>Copy last command</em> and paste it in the Wokwi Serial Monitor.</li>
+<li><strong>Real Uno:</strong> upload this sketch, then press <em>Connect Uno</em> on that page. Close the Arduino Serial Monitor first, because only one program can use the port.</li></ul>
 </section>
 
 <section class="step"><h2>5. Quiz</h2>
 <form class="quiz">
-<fieldset data-answer="2"><legend>What colour shows at 12 cm?</legend><label><input type="radio" name="q0" value="0"> Green</label><label><input type="radio" name="q0" value="1"> Yellow</label><label><input type="radio" name="q0" value="2"> Red</label><p class="mark" role="status"></p></fieldset>
-<fieldset data-answer="0"><legend>What colour shows at exactly 20 cm?</legend><label><input type="radio" name="q1" value="0"> Yellow</label><label><input type="radio" name="q1" value="1"> Red</label><label><input type="radio" name="q1" value="2"> Green</label><p class="mark" role="status"></p></fieldset>
-<fieldset data-answer="1"><legend>What does showLight() make sure of?</legend><label><input type="radio" name="q2" value="0"> All LEDs are on</label><label><input type="radio" name="q2" value="1"> Exactly one LED is on</label><label><input type="radio" name="q2" value="2"> The sensor is off</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="1"><legend>Who turns your speech into text?</legend><label><input type="radio" name="q0" value="0"> The Uno</label><label><input type="radio" name="q0" value="1"> The computer's browser</label><label><input type="radio" name="q0" value="2"> The HC-SR04</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="0"><legend>Which command still works when nobody is near?</legend><label><input type="radio" name="q1" value="0"> status</label><label><input type="radio" name="q1" value="1"> servo</label><label><input type="radio" name="q1" value="2"> led</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="2"><legend>What does {"cmd":"servo","angle":0} do?</legend><label><input type="radio" name="q2" value="0"> Turns the LEDs off</label><label><input type="radio" name="q2" value="1"> Reads the distance</label><label><input type="radio" name="q2" value="2"> Moves the arm to open</label><p class="mark" role="status"></p></fieldset>
 <button type="submit">Check answers</button>
 <p class="result" role="status"></p>
 </form>
@@ -64,7 +72,7 @@
 <p><button type="button" class="done secondary">Mark lesson complete</button></p>
 </section>
 
-<nav class="pager"><a href="04-servo.html">&larr; Sweep a servo</a><a href="../">All lessons &rarr;</a></nav>
+<nav class="pager"><a href="04-servo.html">&larr; Physical actuator</a><a href="../voice.html">Voice demo &rarr;</a></nav>
 </main>
 <footer><a href="https://github.com/themikemoniker/learn-arduino">Source on GitHub</a> &middot; MIT licence</footer>
 </body>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Talk to the device: browser speech recognition drives a simulated device, and a real Uno over Web Serial.">
+<title>Voice demo | Learn Arduino</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/voice.js" defer></script>
+</head>
+<body>
+<main>
+<nav class="top"><a href="./">&larr; All lessons</a><a href="lessons/05-traffic-light.html">Lesson 5</a></nav>
+<h1>Voice demo</h1>
+<p class="lead">Hold the button, say a command, and watch the device respond.</p>
+<p class="note"><strong>Voice recognition needs Chrome and microphone permission.</strong> Chrome sends your audio to Google's speech service to turn it into text. Without a microphone, use the command buttons.</p>
+
+<p><button type="button" id="talk" class="talk">&#127908; Hold to talk</button></p>
+<p id="heard" role="status">Say: red, yellow, green, open, close, wave or stop.</p>
+<p class="commands">
+<button type="button" class="secondary" data-say="red">red</button>
+<button type="button" class="secondary" data-say="yellow">yellow</button>
+<button type="button" class="secondary" data-say="green">green</button>
+<button type="button" class="secondary" data-say="open">open</button>
+<button type="button" class="secondary" data-say="close">close</button>
+<button type="button" class="secondary" data-say="wave">wave</button>
+<button type="button" class="secondary" data-say="stop">stop</button>
+</p>
+
+<section class="panel" aria-labelledby="sim-h">
+<h2 id="sim-h">Simulated device <span class="badge">SIMULATED</span></h2>
+<p><small>This drawing runs in your browser. It is not hardware.</small></p>
+<div class="device">
+<div class="lights">
+<span class="lamp" id="lamp-red" data-color="red">red<br>pin 13</span>
+<span class="lamp" id="lamp-yellow" data-color="yellow">yellow<br>pin 12</span>
+<span class="lamp" id="lamp-green" data-color="green">green<br>pin 11</span>
+</div>
+<svg viewBox="0 0 140 90" class="servo" role="img" aria-labelledby="angle">
+<path d="M10 70 A60 60 0 0 1 130 70" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+<line id="arm" x1="70" y1="70" x2="14" y2="70" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+<circle cx="70" cy="70" r="11" fill="currentColor"/>
+</svg>
+</div>
+<p class="readout"><span id="angle">servo 90&deg;</span> &middot; <span id="state">idle</span> &middot; <span id="presence">someone is here</span></p>
+<label class="slider">Simulated distance: <output id="cm-out">30 cm</output>
+<input type="range" id="cm" min="5" max="150" value="30"></label>
+<p><small>Above 50 cm the presence gate closes, as in lesson 3.</small></p>
+</section>
+
+<section class="panel" aria-labelledby="hw-h">
+<h2 id="hw-h">Real hardware <span class="badge" id="hw-badge">NOT CONNECTED</span></h2>
+<p>Optional. Upload the <a href="circuits/05-traffic-light/sketch.ino">lesson 5 sketch</a> to a real Uno, plug it in with USB, then connect. The page sends the same JSON commands over Web Serial. The real sensor decides presence, so the slider above does not affect the Uno.</p>
+<p><button type="button" id="connect">Connect Uno</button></p>
+<p id="hw-status" role="status"><small>Web Serial cannot connect to a Wokwi simulation.</small></p>
+</section>
+
+<section class="panel" aria-labelledby="log-h">
+<h2 id="log-h">Serial traffic</h2>
+<p><small><strong>sim</strong> lines come from the drawing. <strong>uno</strong> lines come from real hardware. To drive Wokwi, copy a command and paste it in the Wokwi Serial Monitor.</small></p>
+<p><button type="button" id="copy-last" class="secondary" disabled>Copy last command</button></p>
+<pre id="log" class="log" tabindex="0"></pre>
+</section>
+</main>
+<footer><a href="https://github.com/themikemoniker/learn-arduino">Source on GitHub</a> &middot; MIT licence</footer>
+</body>
+</html>

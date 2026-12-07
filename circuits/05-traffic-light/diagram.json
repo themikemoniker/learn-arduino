@@ -4,13 +4,15 @@
   "editor": "wokwi",
   "parts": [
     {"type": "wokwi-arduino-uno", "id": "uno", "left": 0, "top": 200, "attrs": {}},
-    {"type": "wokwi-hc-sr04", "id": "sonar", "left": 320, "top": 240, "attrs": {"distance": "100"}},
+    {"type": "wokwi-hc-sr04", "id": "sonar", "left": 340, "top": 20, "attrs": {"distance": "30"}},
     {"type": "wokwi-led", "id": "ledG", "left": 60, "top": 40, "attrs": {"color": "green"}},
-    {"type": "wokwi-led", "id": "ledY", "left": 140, "top": 40, "attrs": {"color": "yellow"}},
-    {"type": "wokwi-led", "id": "ledR", "left": 220, "top": 40, "attrs": {"color": "red"}},
     {"type": "wokwi-resistor", "id": "rG", "left": 30, "top": 120, "attrs": {"value": "220"}},
+    {"type": "wokwi-led", "id": "ledY", "left": 140, "top": 40, "attrs": {"color": "yellow"}},
     {"type": "wokwi-resistor", "id": "rY", "left": 110, "top": 120, "attrs": {"value": "220"}},
-    {"type": "wokwi-resistor", "id": "rR", "left": 190, "top": 120, "attrs": {"value": "220"}}
+    {"type": "wokwi-led", "id": "ledR", "left": 220, "top": 40, "attrs": {"color": "red"}},
+    {"type": "wokwi-resistor", "id": "rR", "left": 190, "top": 120, "attrs": {"value": "220"}},
+    {"type": "wokwi-pushbutton", "id": "btn1", "left": 340, "top": 200, "attrs": {"color": "blue"}},
+    {"type": "wokwi-servo", "id": "servo1", "left": 340, "top": 300, "attrs": {}}
   ],
   "connections": [
     ["uno:11", "rG:1", "green", []],
@@ -25,6 +27,11 @@
     ["sonar:VCC", "uno:5V", "red", []],
     ["sonar:GND", "uno:GND.2", "black", []],
     ["sonar:TRIG", "uno:3", "orange", []],
-    ["sonar:ECHO", "uno:2", "blue", []]
+    ["sonar:ECHO", "uno:4", "blue", []],
+    ["uno:2", "btn1:1.l", "blue", []],
+    ["btn1:2.l", "uno:GND.2", "black", []],
+    ["servo1:PWM", "uno:9", "orange", []],
+    ["servo1:V+", "uno:5V", "red", []],
+    ["servo1:GND", "uno:GND.2", "black", []]
   ]
 }

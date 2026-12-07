@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Turn a servo from 0 to 180 degrees and back.">
-<title>4. Sweep a servo | Learn Arduino</title>
+<meta name="description" content="Add the part that voice commands move: open, close and wave.">
+<title>4. Physical actuator | Learn Arduino</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/app.js" defer></script>
@@ -13,17 +13,18 @@
 <body data-lesson="04-servo">
 <main>
 <nav class="top"><a href="../">&larr; All lessons</a><span>Lesson 4 of 5</span></nav>
-<h1>Sweep a servo <span class="tick" data-tick="04-servo" aria-label="completed" hidden>&#10003;</span></h1>
-<p class="lead">Turn a servo from 0 to 180 degrees and back.</p>
+<h1>Physical actuator <span class="tick" data-tick="04-servo" aria-label="completed" hidden>&#10003;</span></h1>
+<p class="lead">Add the part that voice commands move: open, close and wave.</p>
+<div class="device-part"><p><strong>Part of the device:</strong> The <strong>actuator</strong>. It can be a lid, a latch, a pointer or a waving flag.</p><p><strong>In the final build:</strong> Lesson 5 keeps the same names: <em>open</em> is 0&deg;, <em>close</em> is 90&deg;, <em>wave</em> moves between 60&deg; and 120&deg;.</p></div>
 
 <section class="step"><h2>1. The idea</h2>
-<p>A servo is a motor that moves to an angle you choose. The <code>Servo</code> library creates the timed pulses for you.</p>
-<p><code>attach(9)</code> says which pin carries the signal. <code>write(angle)</code> moves to that angle. Two <code>for</code> loops count up to 180 and back down, one degree at a time.</p>
+<p>A servo goes to the angle you ask for. The <code>Servo</code> library sends the signal: <code>arm.write(90)</code>.</p><p>First <strong>calibrate</strong>: sweep from 0&deg; to 180&deg; and back, and check that nothing hits or strains. Then use <strong>named positions</strong>, so the rest of the code says what it means.</p><table><tr><th>Name</th><th>Move</th></tr><tr><td>open</td><td>0&deg;</td></tr><tr><td>closed</td><td>90&deg;</td></tr><tr><td>wave</td><td>60&deg; and 120&deg; three times, then closed</td></tr></table>
 </section>
 
 <section class="step"><h2>2. Wiring</h2>
 <p><strong>Parts:</strong> Arduino Uno, 1 servo</p>
-<table><tr><th>From</th><th>To</th></tr><tr><td>Pin 9</td><td>Servo signal (PWM)</td></tr><tr><td>5V</td><td>Servo power (V+)</td></tr><tr><td>GND</td><td>Servo ground (GND)</td></tr></table>
+<table><tr><th>From</th><th>To</th></tr><tr><td>Pin 9</td><td>Servo signal (PWM)</td></tr><tr><td>5V</td><td>Servo V+</td></tr><tr><td>GND</td><td>Servo GND</td></tr></table>
+<p class='note'>On real hardware, a small servo with no load can run from the Uno's 5V pin. A bigger or loaded servo needs its own 5 V supply with a shared GND.</p>
 </section>
 
 <section class="step"><h2>3. The code</h2>
@@ -34,14 +35,13 @@
 </section>
 
 <section class="step"><h2>4. Run it in Wokwi</h2>
-<p>Wokwi is a free Arduino simulator in your browser. You paste two files into a new project.</p>
+<p>Wokwi is a free Arduino simulator in your browser. You need no account.</p>
 <ol>
 <li><a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">Open a new Arduino Uno project in Wokwi</a>.</li>
 <li>Copy <code>sketch.ino</code> from step 3. In Wokwi, open the <code>sketch.ino</code> tab, select all, and paste.</li>
 <li>Copy <code>diagram.json</code> below. In Wokwi, open the <code>diagram.json</code> tab, select all, and paste.</li>
 <li>Press the green &#9654; button.</li>
 </ol>
-<p>If Wokwi says <code>Servo.h</code> is missing, open the Library Manager tab, press +, and add <code>Servo</code>.</p>
 <details><summary>Show diagram.json</summary>
 <div class="file">
 <div class="filebar"><strong>diagram.json</strong><span><button type="button" class="copy" hidden>Copy</button> <a href="../circuits/04-servo/diagram.json">Open raw</a></span></div>
@@ -49,14 +49,15 @@
 </div>
 </details>
 <h3>What to look for</h3>
-<ul><li>The servo arm sweeps one way, then back, for ever.</li><li>Change delay(15) to delay(5) in both loops. What happens?</li></ul>
+<ul><li>The arm sweeps once, then repeats: open, closed, wave.</li><li>The Serial Monitor prints each name.</li><li>Change <code>CLOSED_ANGLE</code> to <code>45</code> and run again.</li></ul>
+
 </section>
 
 <section class="step"><h2>5. Quiz</h2>
 <form class="quiz">
-<fieldset data-answer="2"><legend>What does myServo.write(90) do?</legend><label><input type="radio" name="q0" value="0"> Spins 90 times</label><label><input type="radio" name="q0" value="1"> Waits 90 ms</label><label><input type="radio" name="q0" value="2"> Moves to 90 degrees</label><p class="mark" role="status"></p></fieldset>
-<fieldset data-answer="0"><legend>Which pin carries the servo signal?</legend><label><input type="radio" name="q1" value="0"> Pin 9</label><label><input type="radio" name="q1" value="1"> Pin 13</label><label><input type="radio" name="q1" value="2"> Pin 3</label><p class="mark" role="status"></p></fieldset>
-<fieldset data-answer="1"><legend>Why is there a delay inside the loop?</legend><label><input type="radio" name="q2" value="0"> To save power</label><label><input type="radio" name="q2" value="1"> To give the servo time to move</label><label><input type="radio" name="q2" value="2"> To read the angle</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="1"><legend>Why sweep 0 to 180 first?</legend><label><input type="radio" name="q0" value="0"> To charge the servo</label><label><input type="radio" name="q0" value="1"> To check the full range of movement</label><label><input type="radio" name="q0" value="2"> To read the distance</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="0"><legend>What angle is open?</legend><label><input type="radio" name="q1" value="0"> 0&deg;</label><label><input type="radio" name="q1" value="1"> 90&deg;</label><label><input type="radio" name="q1" value="2"> 180&deg;</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="2"><legend>Why give positions names?</legend><label><input type="radio" name="q2" value="0"> The servo reads the names</label><label><input type="radio" name="q2" value="1"> It saves power</label><label><input type="radio" name="q2" value="2"> The code says what it means, and you change a value in one place</label><p class="mark" role="status"></p></fieldset>
 <button type="submit">Check answers</button>
 <p class="result" role="status"></p>
 </form>
@@ -64,7 +65,7 @@
 <p><button type="button" class="done secondary">Mark lesson complete</button></p>
 </section>
 
-<nav class="pager"><a href="03-distance.html">&larr; Read a distance sensor</a><a href="05-traffic-light.html">Build a project &rarr;</a></nav>
+<nav class="pager"><a href="03-distance.html">&larr; Presence gate</a><a href="05-traffic-light.html">Secret Mission: voice control &rarr;</a></nav>
 </main>
 <footer><a href="https://github.com/themikemoniker/learn-arduino">Source on GitHub</a> &middot; MIT licence</footer>
 </body>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Make a red LED turn on and off once a second.">
-<title>1. Blink an LED | Learn Arduino</title>
+<meta name="description" content="Give the device a heartbeat and a way to show what it is doing.">
+<title>1. Status LED | Learn Arduino</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/app.js" defer></script>
@@ -13,18 +13,18 @@
 <body data-lesson="01-blink">
 <main>
 <nav class="top"><a href="../">&larr; All lessons</a><span>Lesson 1 of 5</span></nav>
-<h1>Blink an LED <span class="tick" data-tick="01-blink" aria-label="completed" hidden>&#10003;</span></h1>
-<p class="lead">Make a red LED turn on and off once a second.</p>
+<h1>Status LED <span class="tick" data-tick="01-blink" aria-label="completed" hidden>&#10003;</span></h1>
+<p class="lead">Give the device a heartbeat and a way to show what it is doing.</p>
+<div class="device-part"><p><strong>Part of the device:</strong> The <strong>status light</strong>. A voice device has no screen, so one LED must say: I am alive, I am listening, I am thinking, or something went wrong.</p><p><strong>In the final build:</strong> Lesson 5 uses the same four patterns on pin 13, which becomes the red light of the traffic light.</p></div>
 
 <section class="step"><h2>1. The idea</h2>
-<p>An Arduino runs your program on its pins. <code>setup()</code> runs once. <code>loop()</code> runs again and again.</p>
-<p>To blink, set pin 13 <code>HIGH</code> (5 V, LED on), wait, set it <code>LOW</code> (0 V, LED off), and wait again. <code>delay(1000)</code> waits 1000 milliseconds, which is 1 second.</p>
-<p>The 220 &Omega; resistor limits the current, so the LED and the pin are not damaged.</p>
+<p>An Arduino runs <code>setup()</code> once, then <code>loop()</code> again and again. <code>digitalWrite(13, HIGH)</code> turns the LED on. <code>LOW</code> turns it off.</p><table><tr><th>State</th><th>Pattern</th></tr><tr><td>idle</td><td>Short heartbeat flash every 2 seconds</td></tr><tr><td>listening</td><td>Solid on</td></tr><tr><td>thinking</td><td>Fast blink</td></tr><tr><td>error</td><td>Three quick flashes, then a pause</td></tr></table><p>The sketch does not use <code>delay()</code> for the patterns. It asks <code>millis()</code> (milliseconds since start) "should the LED be on now?". So later the device can blink and listen at the same time.</p>
 </section>
 
 <section class="step"><h2>2. Wiring</h2>
 <p><strong>Parts:</strong> Arduino Uno, 1 red LED, 1 resistor (220 &Omega;)</p>
-<table><tr><th>From</th><th>To</th></tr><tr><td>Pin 13</td><td>Resistor, leg 1</td></tr><tr><td>Resistor, leg 2</td><td>LED anode (A, the long leg)</td></tr><tr><td>LED cathode (C)</td><td>GND</td></tr></table>
+<table><tr><th>From</th><th>To</th></tr><tr><td>Pin 13</td><td>220 &Omega; &rarr; red LED anode (A, the long leg)</td></tr><tr><td>LED cathode (C)</td><td>GND</td></tr></table>
+
 </section>
 
 <section class="step"><h2>3. The code</h2>
@@ -35,7 +35,7 @@
 </section>
 
 <section class="step"><h2>4. Run it in Wokwi</h2>
-<p>Wokwi is a free Arduino simulator in your browser. You paste two files into a new project.</p>
+<p>Wokwi is a free Arduino simulator in your browser. You need no account.</p>
 <ol>
 <li><a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">Open a new Arduino Uno project in Wokwi</a>.</li>
 <li>Copy <code>sketch.ino</code> from step 3. In Wokwi, open the <code>sketch.ino</code> tab, select all, and paste.</li>
@@ -49,14 +49,15 @@
 </div>
 </details>
 <h3>What to look for</h3>
-<ul><li>The LED is on for 1 second, then off for 1 second.</li><li>Change both delays to 200. The LED blinks faster.</li></ul>
+<ul><li>The LED shows each state for 4 seconds.</li><li>The Serial Monitor prints the name of the state.</li><li>Change <code>2000</code> in <code>ledOn()</code> to <code>1000</code>. The heartbeat gets faster.</li></ul>
+
 </section>
 
 <section class="step"><h2>5. Quiz</h2>
 <form class="quiz">
-<fieldset data-answer="1"><legend>What does delay(1000) do?</legend><label><input type="radio" name="q0" value="0"> Waits 1000 seconds</label><label><input type="radio" name="q0" value="1"> Waits 1 second</label><label><input type="radio" name="q0" value="2"> Blinks 1000 times</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="1"><legend>Which state keeps the LED solid on?</legend><label><input type="radio" name="q0" value="0"> idle</label><label><input type="radio" name="q0" value="1"> listening</label><label><input type="radio" name="q0" value="2"> error</label><p class="mark" role="status"></p></fieldset>
 <fieldset data-answer="0"><legend>Why is the resistor there?</legend><label><input type="radio" name="q1" value="0"> To limit the current</label><label><input type="radio" name="q1" value="1"> To make the LED blink</label><label><input type="radio" name="q1" value="2"> To store the program</label><p class="mark" role="status"></p></fieldset>
-<fieldset data-answer="2"><legend>How often does setup() run?</legend><label><input type="radio" name="q2" value="0"> Over and over</label><label><input type="radio" name="q2" value="1"> Once a second</label><label><input type="radio" name="q2" value="2"> Once, at the start</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="2"><legend>Why use millis() instead of delay()?</legend><label><input type="radio" name="q2" value="0"> It makes the LED brighter</label><label><input type="radio" name="q2" value="1"> It saves the program</label><label><input type="radio" name="q2" value="2"> The device can do other work while it blinks</label><p class="mark" role="status"></p></fieldset>
 <button type="submit">Check answers</button>
 <p class="result" role="status"></p>
 </form>
@@ -64,7 +65,7 @@
 <p><button type="button" class="done secondary">Mark lesson complete</button></p>
 </section>
 
-<nav class="pager"><a href="../">&larr; All lessons</a><a href="02-button.html">Push a button &rarr;</a></nav>
+<nav class="pager"><a href="../">&larr; All lessons</a><a href="02-button.html">Push-to-talk button &rarr;</a></nav>
 </main>
 <footer><a href="https://github.com/themikemoniker/learn-arduino">Source on GitHub</a> &middot; MIT licence</footer>
 </body>

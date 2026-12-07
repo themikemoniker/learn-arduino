@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Hold a button to light the LED.">
-<title>2. Push a button | Learn Arduino</title>
+<meta name="description" content="Hold the button to talk. The LED shows that the device is listening.">
+<title>2. Push-to-talk button | Learn Arduino</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/app.js" defer></script>
@@ -13,17 +13,18 @@
 <body data-lesson="02-button">
 <main>
 <nav class="top"><a href="../">&larr; All lessons</a><span>Lesson 2 of 5</span></nav>
-<h1>Push a button <span class="tick" data-tick="02-button" aria-label="completed" hidden>&#10003;</span></h1>
-<p class="lead">Hold a button to light the LED.</p>
+<h1>Push-to-talk button <span class="tick" data-tick="02-button" aria-label="completed" hidden>&#10003;</span></h1>
+<p class="lead">Hold the button to talk. The LED shows that the device is listening.</p>
+<div class="device-part"><p><strong>Part of the device:</strong> The <strong>wake button</strong>. The device listens only while you hold it, so it never listens by accident.</p><p><strong>In the final build:</strong> In lesson 5 the button sends <code>{&quot;event&quot;:&quot;listening&quot;}</code> over Serial. The voice demo page uses that event to start the computer's microphone.</p></div>
 
 <section class="step"><h2>1. The idea</h2>
-<p>So far the Arduino only sent signals out. Now it reads one in with <code>digitalRead()</code>.</p>
-<p><code>INPUT_PULLUP</code> switches on a resistor inside the chip that holds pin 2 <code>HIGH</code>. Pressing the button connects pin 2 to ground, so it reads <code>LOW</code>. So <strong>LOW means pressed</strong>.</p>
+<p>The button connects pin 2 to GND. <code>INPUT_PULLUP</code> keeps the pin <code>HIGH</code> until you press it. Pressed reads <code>LOW</code>.</p><p>The device moves between states: <strong>idle</strong> &rarr; hold &rarr; <strong>listening</strong> &rarr; release &rarr; <strong>thinking</strong> &rarr; idle. The Uno has no microphone. The button says <em>when</em> to listen, and a computer does the listening.</p>
 </section>
 
 <section class="step"><h2>2. Wiring</h2>
 <p><strong>Parts:</strong> Arduino Uno, 1 red LED, 1 resistor (220 &Omega;), 1 pushbutton</p>
-<table><tr><th>From</th><th>To</th></tr><tr><td>Pin 13</td><td>Resistor, leg 1</td></tr><tr><td>Resistor, leg 2</td><td>LED anode (A)</td></tr><tr><td>LED cathode (C)</td><td>GND</td></tr><tr><td>Pin 2</td><td>Button, contact 1.l</td></tr><tr><td>Button, contact 2.l</td><td>GND</td></tr></table>
+<table><tr><th>From</th><th>To</th></tr><tr><td>Pin 13</td><td>220 &Omega; &rarr; red LED anode (A, the long leg)</td></tr><tr><td>LED cathode (C)</td><td>GND</td></tr><tr><td>Pin 2</td><td>Button, one side</td></tr><tr><td>Button, other side</td><td>GND</td></tr></table>
+
 </section>
 
 <section class="step"><h2>3. The code</h2>
@@ -34,7 +35,7 @@
 </section>
 
 <section class="step"><h2>4. Run it in Wokwi</h2>
-<p>Wokwi is a free Arduino simulator in your browser. You paste two files into a new project.</p>
+<p>Wokwi is a free Arduino simulator in your browser. You need no account.</p>
 <ol>
 <li><a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">Open a new Arduino Uno project in Wokwi</a>.</li>
 <li>Copy <code>sketch.ino</code> from step 3. In Wokwi, open the <code>sketch.ino</code> tab, select all, and paste.</li>
@@ -48,14 +49,15 @@
 </div>
 </details>
 <h3>What to look for</h3>
-<ul><li>Hold the button: the LED is on. Release it: the LED is off.</li><li>Swap HIGH and LOW in the two digitalWrite lines. What changes?</li></ul>
+<ul><li>At rest, the LED gives a heartbeat flash.</li><li>Hold the button: the LED stays on. (In Wokwi, Ctrl+click or Cmd+click holds it down.)</li><li>Release: the LED blinks fast, then returns to the heartbeat.</li></ul>
+
 </section>
 
 <section class="step"><h2>5. Quiz</h2>
 <form class="quiz">
 <fieldset data-answer="1"><legend>With INPUT_PULLUP, what does a pressed button read?</legend><label><input type="radio" name="q0" value="0"> HIGH</label><label><input type="radio" name="q0" value="1"> LOW</label><label><input type="radio" name="q0" value="2"> 1023</label><p class="mark" role="status"></p></fieldset>
-<fieldset data-answer="0"><legend>Which function reads a pin?</legend><label><input type="radio" name="q1" value="0"> digitalRead()</label><label><input type="radio" name="q1" value="1"> digitalWrite()</label><label><input type="radio" name="q1" value="2"> pinMode()</label><p class="mark" role="status"></p></fieldset>
-<fieldset data-answer="2"><legend>Which pin is the button on?</legend><label><input type="radio" name="q2" value="0"> 13</label><label><input type="radio" name="q2" value="1"> 9</label><label><input type="radio" name="q2" value="2"> 2</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="0"><legend>What does the device do after you release the button?</legend><label><input type="radio" name="q1" value="0"> Shows thinking, then idle</label><label><input type="radio" name="q1" value="1"> Turns off</label><label><input type="radio" name="q1" value="2"> Keeps listening</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="2"><legend>Why use push-to-talk?</legend><label><input type="radio" name="q2" value="0"> It charges the Uno</label><label><input type="radio" name="q2" value="1"> The Uno needs it to start</label><label><input type="radio" name="q2" value="2"> The device listens only when you ask it to</label><p class="mark" role="status"></p></fieldset>
 <button type="submit">Check answers</button>
 <p class="result" role="status"></p>
 </form>
@@ -63,7 +65,7 @@
 <p><button type="button" class="done secondary">Mark lesson complete</button></p>
 </section>
 
-<nav class="pager"><a href="01-blink.html">&larr; Blink an LED</a><a href="03-distance.html">Read a distance sensor &rarr;</a></nav>
+<nav class="pager"><a href="01-blink.html">&larr; Status LED</a><a href="03-distance.html">Presence gate &rarr;</a></nav>
 </main>
 <footer><a href="https://github.com/themikemoniker/learn-arduino">Source on GitHub</a> &middot; MIT licence</footer>
 </body>

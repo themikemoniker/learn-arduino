@@ -1,22 +1,52 @@
-// Lesson 4: Sweep a servo
-// Servo signal wire on pin 9. Sweeps 0 to 180 degrees and back.
+// Lesson 4: Physical actuator
+// Servo signal wire on pin 9.
+// First it calibrates (0 to 180 and back). Then it shows the named moves.
 
 #include <Servo.h>
 
 const int SERVO_PIN = 9;
-Servo myServo;
+
+const int OPEN_ANGLE = 0;
+const int CLOSED_ANGLE = 90;
+
+Servo arm;
+
+void sweep(int from, int to) {
+  int step = from < to ? 1 : -1;
+  for (int angle = from; angle != to + step; angle += step) {
+    arm.write(angle);
+    delay(15);  // give the servo time to move
+  }
+}
+
+void wave() {
+  for (int i = 0; i < 3; i++) {
+    arm.write(60);
+    delay(250);
+    arm.write(120);
+    delay(250);
+  }
+  arm.write(CLOSED_ANGLE);
+}
 
 void setup() {
-  myServo.attach(SERVO_PIN);
+  Serial.begin(9600);
+  arm.attach(SERVO_PIN);
+  Serial.println("calibrate: 0 to 180 and back");
+  sweep(0, 180);
+  sweep(180, 0);
 }
 
 void loop() {
-  for (int angle = 0; angle <= 180; angle++) {
-    myServo.write(angle);
-    delay(15);  // give the servo time to move
-  }
-  for (int angle = 180; angle >= 0; angle--) {
-    myServo.write(angle);
-    delay(15);
-  }
+  Serial.println("open");
+  arm.write(OPEN_ANGLE);
+  delay(1500);
+
+  Serial.println("closed");
+  arm.write(CLOSED_ANGLE);
+  delay(1500);
+
+  Serial.println("wave");
+  wave();
+  delay(1500);
 }

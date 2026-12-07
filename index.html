@@ -4,25 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Five phone-friendly Arduino Uno lessons in the Wokwi simulator.">
-<title>Learn Arduino: 5 lessons</title>
+<meta name="description" content="Build an AI voice-controlled device on an Arduino Uno in five lessons, in the Wokwi simulator.">
+<title>Learn Arduino: build a voice-controlled device</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/app.js" defer></script>
 </head>
 <body>
 <main>
-<h1>Learn Arduino</h1>
-<p class="lead">Five short lessons on the Arduino Uno. No hardware needed: run every circuit in the free Wokwi simulator.</p>
+<h1>Build a voice-controlled device</h1>
+<p class="lead">Five short lessons, one machine: an Arduino Uno that notices you, listens when you ask, shows what it is doing, and moves. You or an AI agent can command it. No hardware needed.</p>
+<div class="note"><p><strong>The finished device:</strong></p>
+<ul><li>A distance sensor opens the gate when you are near.</li><li>A button wakes it (push-to-talk).</li><li>Traffic-light LEDs show its state and your colour.</li><li>A servo opens, closes and waves.</li><li>A JSON serial protocol lets a program or an AI agent drive it.</li></ul>
+<p>Speech recognition runs in the browser, not on the Uno.</p>
+<p><a href="voice.html"><strong>Try the voice demo &rarr;</strong></a></p></div>
 <p class="progress" role="status"></p>
 <ol class="lessons">
-<li><a href="lessons/01-blink.html"><span class="num">1</span><span><strong>Blink an LED</strong><br><small>Make a red LED turn on and off once a second.</small></span><span class="tick" data-tick="01-blink" aria-label="completed" hidden>&#10003;</span></a></li>
-<li><a href="lessons/02-button.html"><span class="num">2</span><span><strong>Push a button</strong><br><small>Hold a button to light the LED.</small></span><span class="tick" data-tick="02-button" aria-label="completed" hidden>&#10003;</span></a></li>
-<li><a href="lessons/03-distance.html"><span class="num">3</span><span><strong>Read a distance sensor</strong><br><small>Measure distance with an HC-SR04 and print centimetres.</small></span><span class="tick" data-tick="03-distance" aria-label="completed" hidden>&#10003;</span></a></li>
-<li><a href="lessons/04-servo.html"><span class="num">4</span><span><strong>Sweep a servo</strong><br><small>Turn a servo from 0 to 180 degrees and back.</small></span><span class="tick" data-tick="04-servo" aria-label="completed" hidden>&#10003;</span></a></li>
-<li><a href="lessons/05-traffic-light.html"><span class="num">5</span><span><strong>Build a project</strong><br><small>Secret Mission: a three-LED traffic light controlled by distance.</small></span><span class="tick" data-tick="05-traffic-light" aria-label="completed" hidden>&#10003;</span></a></li>
+<li><a href="lessons/01-blink.html"><span class="num">1</span><span><strong>Status LED</strong><br><small>The heartbeat and listening light.</small></span><span class="tick" data-tick="01-blink" aria-label="completed" hidden>&#10003;</span></a></li>
+<li><a href="lessons/02-button.html"><span class="num">2</span><span><strong>Push-to-talk button</strong><br><small>Hold to talk.</small></span><span class="tick" data-tick="02-button" aria-label="completed" hidden>&#10003;</span></a></li>
+<li><a href="lessons/03-distance.html"><span class="num">3</span><span><strong>Presence gate</strong><br><small>Act only when someone is within 50 cm.</small></span><span class="tick" data-tick="03-distance" aria-label="completed" hidden>&#10003;</span></a></li>
+<li><a href="lessons/04-servo.html"><span class="num">4</span><span><strong>Physical actuator</strong><br><small>A servo that opens, closes and waves.</small></span><span class="tick" data-tick="04-servo" aria-label="completed" hidden>&#10003;</span></a></li>
+<li><a href="lessons/05-traffic-light.html"><span class="num">5</span><span><strong>Secret Mission: voice control</strong><br><small>Combine it all, add a JSON protocol, and talk to it.</small></span><span class="tick" data-tick="05-traffic-light" aria-label="completed" hidden>&#10003;</span></a></li>
 </ol>
-<div class="mission"><p class="tag">&#128373; Secret Mission</p><p>Build a three-LED traffic light controlled by a distance sensor.</p><p><a href="lessons/05-traffic-light.html">Accept the mission &rarr;</a></p></div>
+<div class="mission"><p class="tag">&#128373; Secret Mission</p><p>Say a command. Watch the traffic-light LEDs and the servo respond.</p><p><a href="lessons/05-traffic-light.html">Accept the mission &rarr;</a></p></div>
 <p><button type="button" class="reset secondary" hidden>Reset my progress</button></p>
 </main>
 <footer><a href="https://github.com/themikemoniker/learn-arduino">Source on GitHub</a> &middot; MIT licence</footer>

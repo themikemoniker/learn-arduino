@@ -1,5 +1,5 @@
 (function () {
-  var KEY = 'learn-arduino:done';
+  var KEY = 'learn-arduino:done:v2'; // v2: the voice device lessons
   var memory = {}; // used when localStorage is blocked
 
   function load() {

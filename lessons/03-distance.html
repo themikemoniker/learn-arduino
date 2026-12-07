@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Measure distance with an HC-SR04 and print centimetres.">
-<title>3. Read a distance sensor | Learn Arduino</title>
+<meta name="description" content="The device pays attention only when someone is within 50 cm.">
+<title>3. Presence gate | Learn Arduino</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/app.js" defer></script>
@@ -13,18 +13,18 @@
 <body data-lesson="03-distance">
 <main>
 <nav class="top"><a href="../">&larr; All lessons</a><span>Lesson 3 of 5</span></nav>
-<h1>Read a distance sensor <span class="tick" data-tick="03-distance" aria-label="completed" hidden>&#10003;</span></h1>
-<p class="lead">Measure distance with an HC-SR04 and print centimetres.</p>
+<h1>Presence gate <span class="tick" data-tick="03-distance" aria-label="completed" hidden>&#10003;</span></h1>
+<p class="lead">The device pays attention only when someone is within 50 cm.</p>
+<div class="device-part"><p><strong>Part of the device:</strong> The <strong>presence gate</strong>. A voice in another room must not move the device. It acts only when a person is next to it.</p><p><strong>In the final build:</strong> In lesson 5 the gate sits in front of every command that changes something. Far away, the answer is <code>no_presence</code>. One change: ECHO moves from pin 2 to pin 4, because the button needs pin 2.</p></div>
 
 <section class="step"><h2>1. The idea</h2>
-<p>The HC-SR04 works like a bat. A short pulse on <code>TRIG</code> makes it send an ultrasonic ping. <code>ECHO</code> then stays <code>HIGH</code> for as long as the sound takes to go out and come back.</p>
-<p><code>pulseIn()</code> times that pulse in microseconds. Sound takes about 58 &micro;s per centimetre there and back, so <code>cm = duration / 58</code>.</p>
-<p><code>Serial.print()</code> sends text to the Serial Monitor.</p>
+<p>The HC-SR04 sends an ultrasound ping and times the echo. TRIG starts the ping. ECHO stays <code>HIGH</code> for the travel time. Sound needs about 58 microseconds per centimetre, there and back.</p><table><tr><th>Reading</th><th>The device</th></tr><tr><td>50 cm or less</td><td>Someone is here. LED on.</td></tr><tr><td>More than 50 cm</td><td>Ignores it. LED off.</td></tr><tr><td>No echo</td><td>Ignores it. LED off.</td></tr></table>
 </section>
 
 <section class="step"><h2>2. Wiring</h2>
-<p><strong>Parts:</strong> Arduino Uno, 1 HC-SR04 distance sensor</p>
-<table><tr><th>From</th><th>To</th></tr><tr><td>5V</td><td>VCC</td></tr><tr><td>GND</td><td>GND</td></tr><tr><td>Pin 3</td><td>TRIG</td></tr><tr><td>Pin 2</td><td>ECHO</td></tr></table>
+<p><strong>Parts:</strong> Arduino Uno, 1 HC-SR04, 1 red LED, 1 resistor (220 &Omega;)</p>
+<table><tr><th>From</th><th>To</th></tr><tr><td>5V</td><td>Sensor VCC</td></tr><tr><td>GND</td><td>Sensor GND</td></tr><tr><td>Pin 3</td><td>Sensor TRIG</td></tr><tr><td>Pin 2</td><td>Sensor ECHO</td></tr><tr><td>Pin 13</td><td>220 &Omega; &rarr; red LED anode (A, the long leg)</td></tr><tr><td>LED cathode (C)</td><td>GND</td></tr></table>
+
 </section>
 
 <section class="step"><h2>3. The code</h2>
@@ -35,7 +35,7 @@
 </section>
 
 <section class="step"><h2>4. Run it in Wokwi</h2>
-<p>Wokwi is a free Arduino simulator in your browser. You paste two files into a new project.</p>
+<p>Wokwi is a free Arduino simulator in your browser. You need no account.</p>
 <ol>
 <li><a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">Open a new Arduino Uno project in Wokwi</a>.</li>
 <li>Copy <code>sketch.ino</code> from step 3. In Wokwi, open the <code>sketch.ino</code> tab, select all, and paste.</li>
@@ -49,14 +49,15 @@
 </div>
 </details>
 <h3>What to look for</h3>
-<ul><li>The Serial Monitor shows a distance twice a second.</li><li>While the simulation runs, click the sensor and move the distance slider.</li></ul>
+<ul><li>The sensor starts at 30 cm, so the LED is on.</li><li>Click the sensor and slide to 100 cm. The LED turns off and the monitor says <em>ignored</em>.</li></ul>
+
 </section>
 
 <section class="step"><h2>5. Quiz</h2>
 <form class="quiz">
-<fieldset data-answer="1"><legend>Which pin starts a measurement?</legend><label><input type="radio" name="q0" value="0"> ECHO (pin 2)</label><label><input type="radio" name="q0" value="1"> TRIG (pin 3)</label><label><input type="radio" name="q0" value="2"> VCC</label><p class="mark" role="status"></p></fieldset>
-<fieldset data-answer="0"><legend>About how many cm is a 580 microsecond echo?</legend><label><input type="radio" name="q1" value="0"> 10 cm</label><label><input type="radio" name="q1" value="1"> 58 cm</label><label><input type="radio" name="q1" value="2"> 580 cm</label><p class="mark" role="status"></p></fieldset>
-<fieldset data-answer="2"><legend>Where does Serial.println() send text?</legend><label><input type="radio" name="q2" value="0"> To the LED</label><label><input type="radio" name="q2" value="1"> To the sensor</label><label><input type="radio" name="q2" value="2"> To the Serial Monitor</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="1"><legend>What does the device do with a reading of 120 cm?</legend><label><input type="radio" name="q0" value="0"> Acts on it</label><label><input type="radio" name="q0" value="1"> Ignores it</label><label><input type="radio" name="q0" value="2"> Restarts</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="0"><legend>Which pin starts a measurement?</legend><label><input type="radio" name="q1" value="0"> TRIG</label><label><input type="radio" name="q1" value="1"> ECHO</label><label><input type="radio" name="q1" value="2"> VCC</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="2"><legend>Why divide the echo time by 58?</legend><label><input type="radio" name="q2" value="0"> There are 58 pins</label><label><input type="radio" name="q2" value="1"> It slows the sensor</label><label><input type="radio" name="q2" value="2"> To turn microseconds into centimetres</label><p class="mark" role="status"></p></fieldset>
 <button type="submit">Check answers</button>
 <p class="result" role="status"></p>
 </form>
@@ -64,7 +65,7 @@
 <p><button type="button" class="done secondary">Mark lesson complete</button></p>
 </section>
 
-<nav class="pager"><a href="02-button.html">&larr; Push a button</a><a href="04-servo.html">Sweep a servo &rarr;</a></nav>
+<nav class="pager"><a href="02-button.html">&larr; Push-to-talk button</a><a href="04-servo.html">Physical actuator &rarr;</a></nav>
 </main>
 <footer><a href="https://github.com/themikemoniker/learn-arduino">Source on GitHub</a> &middot; MIT licence</footer>
 </body>
