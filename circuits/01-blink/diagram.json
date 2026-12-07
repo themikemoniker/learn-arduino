@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "author": "themikemoniker",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "wokwi-arduino-uno", "id": "uno", "left": 0, "top": 200, "attrs": {}},
+    {"type": "wokwi-led", "id": "led1", "left": 150, "top": 40, "attrs": {"color": "red"}},
+    {"type": "wokwi-resistor", "id": "r1", "left": 100, "top": 120, "attrs": {"value": "220"}}
+  ],
+  "connections": [
+    ["uno:13", "r1:1", "green", []],
+    ["r1:2", "led1:A", "green", []],
+    ["led1:C", "uno:GND.1", "black", []]
+  ]
+}

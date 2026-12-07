@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Secret Mission: a three-LED traffic light controlled by distance.">
+<title>5. Build a project | Learn Arduino</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-lesson="05-traffic-light">
+<main>
+<nav class="top"><a href="../">&larr; All lessons</a><span>Lesson 5 of 5</span></nav>
+<h1>Build a project <span class="tick" data-tick="05-traffic-light" aria-label="completed" hidden>&#10003;</span></h1>
+<p class="lead">Secret Mission: a three-LED traffic light controlled by distance.</p>
+
+<section class="step"><h2>1. The idea</h2>
+<div class="mission"><p class="tag">&#128373; Secret Mission</p><p><strong>Build a three-LED traffic light controlled by a distance sensor.</strong> It is a parking helper: the closer the object, the stronger the warning.</p></div>
+<table><tr><th>Distance</th><th>Light</th></tr><tr><td>Below 20 cm</td><td>Red</td></tr><tr><td>20 cm up to 50 cm</td><td>Yellow</td></tr><tr><td>50 cm or more</td><td>Green</td></tr></table>
+<p>You already know every piece: LEDs from lesson 1, decisions from lesson 2, and the sensor from lesson 3. Try to write it yourself before you open the code step.</p>
+</section>
+
+<section class="step"><h2>2. Wiring</h2>
+<p><strong>Parts:</strong> Arduino Uno, 1 HC-SR04, 3 LEDs (green, yellow, red), 3 resistors (220 &Omega;)</p>
+<table><tr><th>From</th><th>To</th></tr><tr><td>Pin 11</td><td>220 &Omega; &rarr; green LED anode</td></tr><tr><td>Pin 12</td><td>220 &Omega; &rarr; yellow LED anode</td></tr><tr><td>Pin 13</td><td>220 &Omega; &rarr; red LED anode</td></tr><tr><td>All LED cathodes</td><td>GND</td></tr><tr><td>5V</td><td>Sensor VCC</td></tr><tr><td>GND</td><td>Sensor GND</td></tr><tr><td>Pin 3</td><td>Sensor TRIG</td></tr><tr><td>Pin 2</td><td>Sensor ECHO</td></tr></table>
+</section>
+
+<section class="step"><h2>3. The code</h2>
+<div class="file">
+<div class="filebar"><strong>sketch.ino</strong><span><button type="button" class="copy" hidden>Copy</button> <a href="../circuits/05-traffic-light/sketch.ino">Open raw</a></span></div>
+<pre><code data-src="../circuits/05-traffic-light/sketch.ino">Open the raw file to see sketch.ino.</code></pre>
+</div>
+</section>
+
+<section class="step"><h2>4. Run it in Wokwi</h2>
+<p>Wokwi is a free Arduino simulator in your browser. You paste two files into a new project.</p>
+<ol>
+<li><a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">Open a new Arduino Uno project in Wokwi</a>.</li>
+<li>Copy <code>sketch.ino</code> from step 3. In Wokwi, open the <code>sketch.ino</code> tab, select all, and paste.</li>
+<li>Copy <code>diagram.json</code> below. In Wokwi, open the <code>diagram.json</code> tab, select all, and paste.</li>
+<li>Press the green &#9654; button.</li>
+</ol>
+<details><summary>Show diagram.json</summary>
+<div class="file">
+<div class="filebar"><strong>diagram.json</strong><span><button type="button" class="copy" hidden>Copy</button> <a href="../circuits/05-traffic-light/diagram.json">Open raw</a></span></div>
+<pre><code data-src="../circuits/05-traffic-light/diagram.json">Open the raw file to see diagram.json.</code></pre>
+</div>
+</details>
+<h3>What to look for</h3>
+<ul><li>The sensor starts at 100 cm, so green is on.</li><li>Click the sensor and slide to 35 cm (yellow), then 10 cm (red).</li><li>Bonus: make the red LED blink when the distance is below 10 cm.</li></ul>
+</section>
+
+<section class="step"><h2>5. Quiz</h2>
+<form class="quiz">
+<fieldset data-answer="2"><legend>What colour shows at 12 cm?</legend><label><input type="radio" name="q0" value="0"> Green</label><label><input type="radio" name="q0" value="1"> Yellow</label><label><input type="radio" name="q0" value="2"> Red</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="0"><legend>What colour shows at exactly 20 cm?</legend><label><input type="radio" name="q1" value="0"> Yellow</label><label><input type="radio" name="q1" value="1"> Red</label><label><input type="radio" name="q1" value="2"> Green</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="1"><legend>What does showLight() make sure of?</legend><label><input type="radio" name="q2" value="0"> All LEDs are on</label><label><input type="radio" name="q2" value="1"> Exactly one LED is on</label><label><input type="radio" name="q2" value="2"> The sensor is off</label><p class="mark" role="status"></p></fieldset>
+<button type="submit">Check answers</button>
+<p class="result" role="status"></p>
+</form>
+<noscript><p>The quiz and the completion ticks need JavaScript.</p></noscript>
+<p><button type="button" class="done secondary">Mark lesson complete</button></p>
+</section>
+
+<nav class="pager"><a href="04-servo.html">&larr; Sweep a servo</a><a href="../">All lessons &rarr;</a></nav>
+</main>
+<footer><a href="https://github.com/themikemoniker/learn-arduino">Source on GitHub</a> &middot; MIT licence</footer>
+</body>
+</html>

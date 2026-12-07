@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Hold a button to light the LED.">
+<title>2. Push a button | Learn Arduino</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-lesson="02-button">
+<main>
+<nav class="top"><a href="../">&larr; All lessons</a><span>Lesson 2 of 5</span></nav>
+<h1>Push a button <span class="tick" data-tick="02-button" aria-label="completed" hidden>&#10003;</span></h1>
+<p class="lead">Hold a button to light the LED.</p>
+
+<section class="step"><h2>1. The idea</h2>
+<p>So far the Arduino only sent signals out. Now it reads one in with <code>digitalRead()</code>.</p>
+<p><code>INPUT_PULLUP</code> switches on a resistor inside the chip that holds pin 2 <code>HIGH</code>. Pressing the button connects pin 2 to ground, so it reads <code>LOW</code>. So <strong>LOW means pressed</strong>.</p>
+</section>
+
+<section class="step"><h2>2. Wiring</h2>
+<p><strong>Parts:</strong> Arduino Uno, 1 red LED, 1 resistor (220 &Omega;), 1 pushbutton</p>
+<table><tr><th>From</th><th>To</th></tr><tr><td>Pin 13</td><td>Resistor, leg 1</td></tr><tr><td>Resistor, leg 2</td><td>LED anode (A)</td></tr><tr><td>LED cathode (C)</td><td>GND</td></tr><tr><td>Pin 2</td><td>Button, contact 1.l</td></tr><tr><td>Button, contact 2.l</td><td>GND</td></tr></table>
+</section>
+
+<section class="step"><h2>3. The code</h2>
+<div class="file">
+<div class="filebar"><strong>sketch.ino</strong><span><button type="button" class="copy" hidden>Copy</button> <a href="../circuits/02-button/sketch.ino">Open raw</a></span></div>
+<pre><code data-src="../circuits/02-button/sketch.ino">Open the raw file to see sketch.ino.</code></pre>
+</div>
+</section>
+
+<section class="step"><h2>4. Run it in Wokwi</h2>
+<p>Wokwi is a free Arduino simulator in your browser. You paste two files into a new project.</p>
+<ol>
+<li><a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">Open a new Arduino Uno project in Wokwi</a>.</li>
+<li>Copy <code>sketch.ino</code> from step 3. In Wokwi, open the <code>sketch.ino</code> tab, select all, and paste.</li>
+<li>Copy <code>diagram.json</code> below. In Wokwi, open the <code>diagram.json</code> tab, select all, and paste.</li>
+<li>Press the green &#9654; button.</li>
+</ol>
+<details><summary>Show diagram.json</summary>
+<div class="file">
+<div class="filebar"><strong>diagram.json</strong><span><button type="button" class="copy" hidden>Copy</button> <a href="../circuits/02-button/diagram.json">Open raw</a></span></div>
+<pre><code data-src="../circuits/02-button/diagram.json">Open the raw file to see diagram.json.</code></pre>
+</div>
+</details>
+<h3>What to look for</h3>
+<ul><li>Hold the button: the LED is on. Release it: the LED is off.</li><li>Swap HIGH and LOW in the two digitalWrite lines. What changes?</li></ul>
+</section>
+
+<section class="step"><h2>5. Quiz</h2>
+<form class="quiz">
+<fieldset data-answer="1"><legend>With INPUT_PULLUP, what does a pressed button read?</legend><label><input type="radio" name="q0" value="0"> HIGH</label><label><input type="radio" name="q0" value="1"> LOW</label><label><input type="radio" name="q0" value="2"> 1023</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="0"><legend>Which function reads a pin?</legend><label><input type="radio" name="q1" value="0"> digitalRead()</label><label><input type="radio" name="q1" value="1"> digitalWrite()</label><label><input type="radio" name="q1" value="2"> pinMode()</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="2"><legend>Which pin is the button on?</legend><label><input type="radio" name="q2" value="0"> 13</label><label><input type="radio" name="q2" value="1"> 9</label><label><input type="radio" name="q2" value="2"> 2</label><p class="mark" role="status"></p></fieldset>
+<button type="submit">Check answers</button>
+<p class="result" role="status"></p>
+</form>
+<noscript><p>The quiz and the completion ticks need JavaScript.</p></noscript>
+<p><button type="button" class="done secondary">Mark lesson complete</button></p>
+</section>
+
+<nav class="pager"><a href="01-blink.html">&larr; Blink an LED</a><a href="03-distance.html">Read a distance sensor &rarr;</a></nav>
+</main>
+<footer><a href="https://github.com/themikemoniker/learn-arduino">Source on GitHub</a> &middot; MIT licence</footer>
+</body>
+</html>

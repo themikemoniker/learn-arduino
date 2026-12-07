@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Measure distance with an HC-SR04 and print centimetres.">
+<title>3. Read a distance sensor | Learn Arduino</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-lesson="03-distance">
+<main>
+<nav class="top"><a href="../">&larr; All lessons</a><span>Lesson 3 of 5</span></nav>
+<h1>Read a distance sensor <span class="tick" data-tick="03-distance" aria-label="completed" hidden>&#10003;</span></h1>
+<p class="lead">Measure distance with an HC-SR04 and print centimetres.</p>
+
+<section class="step"><h2>1. The idea</h2>
+<p>The HC-SR04 works like a bat. A short pulse on <code>TRIG</code> makes it send an ultrasonic ping. <code>ECHO</code> then stays <code>HIGH</code> for as long as the sound takes to go out and come back.</p>
+<p><code>pulseIn()</code> times that pulse in microseconds. Sound takes about 58 &micro;s per centimetre there and back, so <code>cm = duration / 58</code>.</p>
+<p><code>Serial.print()</code> sends text to the Serial Monitor.</p>
+</section>
+
+<section class="step"><h2>2. Wiring</h2>
+<p><strong>Parts:</strong> Arduino Uno, 1 HC-SR04 distance sensor</p>
+<table><tr><th>From</th><th>To</th></tr><tr><td>5V</td><td>VCC</td></tr><tr><td>GND</td><td>GND</td></tr><tr><td>Pin 3</td><td>TRIG</td></tr><tr><td>Pin 2</td><td>ECHO</td></tr></table>
+</section>
+
+<section class="step"><h2>3. The code</h2>
+<div class="file">
+<div class="filebar"><strong>sketch.ino</strong><span><button type="button" class="copy" hidden>Copy</button> <a href="../circuits/03-distance/sketch.ino">Open raw</a></span></div>
+<pre><code data-src="../circuits/03-distance/sketch.ino">Open the raw file to see sketch.ino.</code></pre>
+</div>
+</section>
+
+<section class="step"><h2>4. Run it in Wokwi</h2>
+<p>Wokwi is a free Arduino simulator in your browser. You paste two files into a new project.</p>
+<ol>
+<li><a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">Open a new Arduino Uno project in Wokwi</a>.</li>
+<li>Copy <code>sketch.ino</code> from step 3. In Wokwi, open the <code>sketch.ino</code> tab, select all, and paste.</li>
+<li>Copy <code>diagram.json</code> below. In Wokwi, open the <code>diagram.json</code> tab, select all, and paste.</li>
+<li>Press the green &#9654; button.</li>
+</ol>
+<details><summary>Show diagram.json</summary>
+<div class="file">
+<div class="filebar"><strong>diagram.json</strong><span><button type="button" class="copy" hidden>Copy</button> <a href="../circuits/03-distance/diagram.json">Open raw</a></span></div>
+<pre><code data-src="../circuits/03-distance/diagram.json">Open the raw file to see diagram.json.</code></pre>
+</div>
+</details>
+<h3>What to look for</h3>
+<ul><li>The Serial Monitor shows a distance twice a second.</li><li>While the simulation runs, click the sensor and move the distance slider.</li></ul>
+</section>
+
+<section class="step"><h2>5. Quiz</h2>
+<form class="quiz">
+<fieldset data-answer="1"><legend>Which pin starts a measurement?</legend><label><input type="radio" name="q0" value="0"> ECHO (pin 2)</label><label><input type="radio" name="q0" value="1"> TRIG (pin 3)</label><label><input type="radio" name="q0" value="2"> VCC</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="0"><legend>About how many cm is a 580 microsecond echo?</legend><label><input type="radio" name="q1" value="0"> 10 cm</label><label><input type="radio" name="q1" value="1"> 58 cm</label><label><input type="radio" name="q1" value="2"> 580 cm</label><p class="mark" role="status"></p></fieldset>
+<fieldset data-answer="2"><legend>Where does Serial.println() send text?</legend><label><input type="radio" name="q2" value="0"> To the LED</label><label><input type="radio" name="q2" value="1"> To the sensor</label><label><input type="radio" name="q2" value="2"> To the Serial Monitor</label><p class="mark" role="status"></p></fieldset>
+<button type="submit">Check answers</button>
+<p class="result" role="status"></p>
+</form>
+<noscript><p>The quiz and the completion ticks need JavaScript.</p></noscript>
+<p><button type="button" class="done secondary">Mark lesson complete</button></p>
+</section>
+
+<nav class="pager"><a href="02-button.html">&larr; Push a button</a><a href="04-servo.html">Sweep a servo &rarr;</a></nav>
+</main>
+<footer><a href="https://github.com/themikemoniker/learn-arduino">Source on GitHub</a> &middot; MIT licence</footer>
+</body>
+</html>

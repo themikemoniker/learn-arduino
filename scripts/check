@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Check circuits: valid JSON, allowed parts only, real part ids, pins match the sketch."""
+import json, pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ALLOWED = {"wokwi-" + p for p in ("arduino-uno", "led", "resistor", "pushbutton", "hc-sr04", "servo")}
+errors = []
+dirs = sorted(p for p in (ROOT / "circuits").iterdir() if p.is_dir())
+if len(dirs) != 5:
+    errors.append(f"expected 5 circuits, found {len(dirs)}")
+for d in dirs:
+    diagram = json.loads((d / "diagram.json").read_text())
+    sketch = (d / "sketch.ino").read_text()
+    if diagram.get("version") != 1:
+        errors.append(f"{d.name}: version must be 1")
+    ids = {p["id"] for p in diagram["parts"]}
+    for p in diagram["parts"]:
+        if p["type"] not in ALLOWED:
+            errors.append(f"{d.name}: part {p['type']} not allowed")
+    wired = set()
+    for a, b, *_ in diagram["connections"]:
+        for end in (a, b):
+            part, pin = end.split(":")
+            if part not in ids:
+                errors.append(f"{d.name}: unknown part {part}")
+            if part == "uno" and pin.isdigit():
+                wired.add(int(pin))
+    used = {int(n) for n in re.findall(r"const int \w+_PIN = (\d+);", sketch)}
+    if used != wired:
+        errors.append(f"{d.name}: sketch pins {sorted(used)} != wired pins {sorted(wired)}")
+    if not (ROOT / "lessons" / f"{d.name}.html").exists():
+        errors.append(f"{d.name}: no lesson page")
+print("\n".join(errors) or "OK: 5 circuits pass")
+sys.exit(bool(errors))

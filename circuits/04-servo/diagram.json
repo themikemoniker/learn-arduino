@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "author": "themikemoniker",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "wokwi-arduino-uno", "id": "uno", "left": 0, "top": 200, "attrs": {}},
+    {"type": "wokwi-servo", "id": "servo1", "left": 340, "top": 220, "attrs": {}}
+  ],
+  "connections": [
+    ["servo1:PWM", "uno:9", "orange", []],
+    ["servo1:V+", "uno:5V", "red", []],
+    ["servo1:GND", "uno:GND.2", "black", []]
+  ]
+}
